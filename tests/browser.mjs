@@ -13,7 +13,7 @@ try {
     await page.locator('#resume').click();
     assert.match(await page.locator('#view h2').textContent(),/Ciąg i granica/);
     await page.locator('#seq').selectOption('3');
-    await page.locator('#n').fill('40');
+    await page.locator('#n').evaluate(el=>{el.value='40';el.dispatchEvent(new Event('input',{bubbles:true}));});
     assert.match(await page.locator('#values').textContent(),/1000/);
     await page.locator('#step').click();
     assert.ok(await page.locator('#steps .step').count());
