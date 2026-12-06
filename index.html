@@ -40,7 +40,7 @@ button,.course-tile{transition:background-color .16s ease,border-color .16s ease
 .course-track{margin-bottom:20px}
 .course-list{display:grid;gap:6px;margin-top:12px}
 .course-list button{text-align:left}
-#courseSteps .step{margin:8px 0}
+#courseSteps .step{margin:8px 0}#steps .step:last-child{animation:course-in .22s ease-out both}
 #courseGuide,#coursePractice{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
 #courseGuide[hidden],#coursePractice[hidden]{display:none}
 .curriculum-mode .formula{white-space:normal;overflow-wrap:anywhere}
@@ -130,5 +130,5 @@ function renderMathToken(s){let out="",i=0;const supers="⁰¹²³⁴⁵⁶⁷�
 function mathExpr(s){let d=0;for(let i=0;i<s.length;i++){if("([".includes(s[i]))d++;if(")]".includes(s[i]))d--;if(s[i]==="/"&&d===0)return "<mfrac><mrow>"+renderMathToken(strip(s.slice(0,i)))+"</mrow><mrow>"+renderMathToken(strip(s.slice(i+1)))+"</mrow></mfrac>"}return renderMathToken(s)}
 lim=function(s){return '<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="'+esc("granica dla n dążącego do nieskończoności: "+s)+'"><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></munder>'+mathExpr(s)+'</mrow></math></div>'};
 
-for(let key of NAV)$(key+"Nav").onclick=()=>{if(key==="exam"&&mode==="exam")return;go(key)};go("home");
+for(let key of NAV)$(key+"Nav").onclick=()=>{if(key==="exam"&&mode==="exam")return;go(key)};go("course");
 </script></body></html>
