@@ -10,6 +10,25 @@ try {
     const page=await browser.newPage({viewport});
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(pathToFileURL(resolve('index.html')).href);
+    await page.locator('#courseNav').click();
+    assert.equal(await page.locator('[data-module]').count(),8);
+    await page.locator('[data-module="0"]').click();
+    assert.match(await page.locator('#view h2').textContent(),/Czym jest macierz/);
+    for(let i=0;i<3;i++) await page.locator('#courseStep').click();
+    await page.locator('#courseGuide [data-c-answer="0"]').click();
+    await page.locator('#coursePractice [data-c-answer="1"]').click();
+    assert.match(await page.locator('#coursePractice').textContent(),/Poprawnie/);
+    await page.locator('#courseNext').click();
+    assert.match(await page.locator('#view h2').textContent(),/Dodawanie/);
+    await page.locator('#courseBack').click();
+    assert.match(await page.locator('[data-module="0"]').textContent(),/1\/7/);
+    for(const i of [1,3,4,5,6,7]){
+      await page.locator('[data-module="'+i+'"]').click();
+      assert.ok(await page.locator('#courseStep').isVisible());
+      await page.locator('#courseBack').click();
+    }
+    await page.locator('[data-module="2"]').click();
+    assert.ok(await page.locator('#resume').isVisible());
     await page.locator('#resume').click();
     assert.match(await page.locator('#view h2').textContent(),/Ciąg i granica/);
     await page.locator('#seq').selectOption('3');
